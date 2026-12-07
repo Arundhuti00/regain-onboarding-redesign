@@ -737,8 +737,8 @@ const PH2={
  offer:{k:'The offer',say:'No timer. And I can see what I’m paying for.',do:'Pick a plan and tap Continue',try:'Or try “Ask Parent to Pay” or “Maybe later”.',why:'The offer still lands at peak motivation, now with her blocked apps on it. No countdown, a compact price row instead of a half-screen sheet, and closing it carries no guilt.',sel:'#pbuy'},
  paid:{k:'The offer',say:'Okay. Let’s actually try it.',do:'Tap “Set up blocking”',why:'Every path out of the offer (pay, ask a parent, or later) leads to the same place: setting up blocking, then a real first focus.',sel:'#pgo'},
  setup:{k:'Set up blocking',say:'Three settings. Fine.',do:'Allow each setting',try:'Each line says what it unlocks.',why:'Today these are four screens: sign-in, usage access, a battery dialog and a trip into Android settings with a “Got it” tooltip to follow. Here they are one checklist, each line says why, and she can see how many are left.',sel:'.pset:not(.done) .pal'},
- sys:{k:'Set up blocking',say:'Oh, it opened right on Regain.',do:'Turn the switch on',why:'Settings open on Regain’s own page, not a list of every app to hunt through. Once the switch is on, she lands back on the checklist by herself.',sel:'#ptg'},
- bgd:{k:'Set up blocking',say:'Battery’s fine. Allow.',do:'Tap Allow',why:'This one is Android’s own dialog and can’t be changed. The checklist line above it already told her why: so the timer keeps running when she leaves the app.',sel:'#pbga'},
+ sys:{k:'Set up blocking',say:'Oh, it opened right on Regain.',do:'Watch: Meera turns it on',why:'Settings open on Regain’s own page, not a list of every app to hunt through. Once the switch is on, she lands back on the checklist by herself.',sel:null},
+ bgd:{k:'Set up blocking',say:'Battery’s fine. Allow.',do:'Watch: Meera taps Allow',why:'This one is Android’s own dialog and can’t be changed. The checklist line above it already told her why: so the timer keeps running when she leaves the app.',sel:null},
  len:{k:'First focus',say:'',do:'Pick 2 minutes, then tap “Start focus”',try:'Longer sessions work too. “Do it for me” fast-forwards the timer.',why:'She picks how long and sees which apps stay blocked before anything starts. The 2-minute try is short enough to say yes to right now. Today’s flow fixes it at 2 minutes with no choice.',sel:'.pchip'},
  focus:{k:'First focus',say:'Timer’s running. Let me just check Instagram…',do:'Press the home button, the way she would',try:'Pause works too. After one try, “Do it for me” fast-forwards the timer.',why:'Nothing on the focus screen tempts her: no app icons, no shortcuts. In today’s flow this moment arrives 42 taps in. Here it comes three settings after the offer.',sel:'#pgohome'},
  home:{k:'First focus',say:'Just a quick look at Instagram…',do:'Tap Instagram on her home screen',try:'YouTube is blocked too.',why:'Regain’s timer follows her out of the app, so she can see the focus is still running before she even opens anything.',sel:'.phapp.ig'},
@@ -872,17 +872,20 @@ function pperm(){const sc=$('#pscr');const el=document.createElement('div');el.c
  sc.appendChild(el);phelp(PH2.perm);psay(PH2.perm.say);pT.push(setTimeout(()=>pcoach('#pallow'),300));
  const go=ok=>{P.remind=ok?1:0;el.classList.add('out');setTimeout(()=>pgo('acct'),250)};
  el.querySelector('#pallow').addEventListener('click',()=>go(1));el.querySelector('#pdeny').addEventListener('click',()=>go(0))}
+function pauto(box,sel,dark){const t=box.querySelector(sel);if(!t)return;const r=t.getBoundingClientRect(),b=box.getBoundingClientRect();
+ const d=document.createElement('i');d.className='ptap2';if(dark)d.style.background='rgba(0,0,0,.28)';d.style.left=(r.left-b.left+r.width/2)+'px';d.style.top=(r.top-b.top+r.height/2)+'px';box.appendChild(d);
+ void d.offsetWidth;d.classList.add('go');pT.push(setTimeout(()=>t.click(),420))}
 function psetup(k){const sc=$('#pscr');pcoach(null);
  const finish=()=>{P.ok[k]=1;const n=Object.keys(P.ok).length;psay(n===3?'All three. Done.':'One down.');pgo('setup',true);psay(n===3?'All three. Done.':'Back on the list.');if(n===3)pT.push(setTimeout(()=>pcoach('#pcont'),450))};
  if(k==='bg'){const el=document.createElement('div');el.className='pperm pbgd';
   el.innerHTML=`<div class="pdlg2"><b>Let Regain always run in background?</b><p>Allowing Regain to always run in the background may reduce battery life. You can change this later in Settings.</p><div class="r"><button id="pbgn">Deny</button><button id="pbga">Allow</button></div></div>`;
-  sc.appendChild(el);phelp(PH2.bgd);psay(PH2.bgd.say);pT.push(setTimeout(()=>pcoach('#pbga'),300));
+  sc.appendChild(el);phelp(PH2.bgd);psay(PH2.bgd.say);pT.push(setTimeout(()=>pauto(el,'#pbga',1),1100));
   el.querySelector('#pbga').addEventListener('click',()=>{el.classList.add('out');setTimeout(finish,250)});
   el.querySelector('#pbgn').addEventListener('click',()=>{el.classList.add('out');setTimeout(()=>{el.remove();phelp(PH2.setup,true);psay('Hmm, the timer needs that one.');pcoach('.pset:not(.done) .pal')},250)});return}
  const t={usage:['Usage access','Permit usage access','Usage access lets an app see which other apps you use and how often. Regain uses it to spot when a blocked app opens.'],over:['Display over other apps','Allow display over other apps','This lets Regain show its block screen on top of other apps while a focus is running.']}[k];
  const el=document.createElement('div');el.className='psys';
  el.innerHTML=`<span class="bk">←</span><h3>${t[0]}</h3><div class="app"><img src="img/live/rega.png" alt=""><b>Regain</b></div><div class="tgrow"><span>${t[1]}</span><button class="tg" id="ptg" aria-label="${t[1]}"></button></div><p>${t[2]}</p><div class="back" id="pback">Taking you back to Regain…</div>`;
- sc.appendChild(el);phelp(PH2.sys);psay(PH2.sys.say);pT.push(setTimeout(()=>pcoach('#ptg'),400));
+ sc.appendChild(el);phelp(PH2.sys);psay(PH2.sys.say);pT.push(setTimeout(()=>pauto(el,'#ptg',1),1200));
  el.querySelector('#ptg').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;b.classList.add('on');pcoach(null);el.querySelector('#pback').classList.add('on');setTimeout(()=>{el.classList.add('out');setTimeout(finish,280)},800)})}
 function phomeOpen(){const sc=$('#pscr');const el=document.createElement('div');el.className='phome';el.id='phomes';
  el.innerHTML=`<img src="img/live/home-base.jpg" alt=""><b class="phtime" id="phtime"></b><button class="phapp ig" data-try="ig">${ICON('ig')}<span>Instagram</span></button><button class="phapp yt" data-try="yt"></button><button class="phback" id="phback" aria-label="Back to Regain"></button>`;
