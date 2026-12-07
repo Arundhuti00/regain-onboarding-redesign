@@ -578,6 +578,7 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 .pup2{position:relative;z-index:1;padding:0 calc(var(--u)*18) calc(var(--u)*6)}
 .pup2 .pplans{margin:calc(var(--u)*6) 0 calc(var(--u)*10)}
 .pup2 .pbtn{margin:0;width:100%}
+.ptype{position:absolute;left:0;right:0;top:24.9%;transform:translateY(-50%);text-align:center;font-size:calc(var(--u)*17);font-weight:600;letter-spacing:-.005em;color:#f3f4f0;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -795,7 +796,7 @@ function demo(sm){return `<div class="pdemo${sm?' sm':' mid'}" id="pdemo"><div c
 const SCR={
  splash:()=>`<img class="pfbase" src="img/s01.jpg" alt="">`,
  start:()=>`<img class="pfbase" src="img/s02.jpg" alt=""><button class="pghost" id="pstart" style="top:79.6%;height:7.8%" aria-label="Get Started"></button>`,
- intro:()=>`<img class="pintro" src="img/s07.jpg" alt=""><img class="pintro" id="pint2" src="img/s08.jpg" alt="" style="opacity:0">`,
+ intro:()=>`<img class="pintro" src="img/s07.jpg" alt=""><div class="pintro" id="pint2" style="opacity:0"><img class="pintro" src="img/live/intro-base.jpg" alt=""><b class="ptype" id="ptype"></b></div>`,
  prep:()=>head(6,0)+`<div class="prow">${RG}<div class="pbub">Are you preparing for any exam?</div></div><div class="pchips">${[['yes','Yes'],['no','No']].map(([k,n])=>`<button class="pchip${P.prep===k?' on':''}" data-q="prep" data-v="${k}"><span>${n}</span><i></i></button>`).join('')}</div><div class="pgrow"></div><button class="pbtn" id="pcont" ${P.prep?'':'disabled'}>Continue</button>`,
  exam:()=>head(12,0)+`<div class="prow">${RG}<div class="pbub">Which exam are you preparing for?</div></div><div class="pchips scroll">${EXAMS.map(([k,n])=>`<button class="pchip${P.exam===k?' on':''}" data-q="exam" data-v="${k}"><span>${n}</span><i></i></button>`).join('')}</div><button class="pbtn" id="pcont" ${P.exam?'':'disabled'}>Continue</button>`,
  freq:()=>head(18,0)+`<div class="prow">${RG}<div class="pbub">How often do you study?</div></div><div class="pchips">${[['daily','Every day'],['some','Some days'],['mot','Only when I’m motivated'],['exam','Only during exam time']].map(([k,n])=>`<button class="pchip${P.freq===k?' on':''}" data-q="freq" data-v="${k}"><span>${n}</span><i></i></button>`).join('')}</div><div class="pgrow"></div><button class="pbtn" id="pcont" ${P.freq?'':'disabled'}>Continue</button>`,
@@ -868,7 +869,7 @@ function buildProto(){pclear();pnew();
  pgo('splash',true)}
 function pgo(scr,first){pclear();P.scr=scr;if(scr==='apps')seedApps();const sc=$('#pscr');sc.className='pscr'+(scr==='focus'||scr==='splash'||scr==='start'||scr==='intro'?' full':scr==='done'||scr==='end'?' dark':'');sc.innerHTML=SCR[scr]();sc.style.animation='none';void sc.offsetWidth;sc.style.animation='';
  pwire();const h=PH2[scr];if(!first)psay(typeof h.say==='function'?h.say():h.say);phelp(h);$('#pstep').textContent=h.k;pT.push(setTimeout(()=>pcoach(h.sel),first?600:450));
- if(scr==='num')pstory();if(scr==='splash')pT.push(setTimeout(()=>{if(P.scr==='splash')pgo('start')},1300));if(scr==='start')mountLive(sc,2);if(scr==='intro'){pT.push(setTimeout(()=>{const i=$('#pint2');if(i)i.style.opacity=1;psay('Let’s answer a few. Sure.')},1600));pT.push(setTimeout(()=>{if(P.scr==='intro')pgo('prep')},3300))}if(scr==='week')requestAnimationFrame(()=>requestAnimationFrame(()=>yearPaint(+P.back||2)));if(scr==='apps'||scr==='offer')pdemo();if(scr==='focus')ptimer()}
+ if(scr==='num')pstory();if(scr==='splash')pT.push(setTimeout(()=>{if(P.scr==='splash')pgo('start')},1300));if(scr==='start')mountLive(sc,2);if(scr==='intro'){pT.push(setTimeout(()=>{const i=$('#pint2');if(i)i.style.opacity=1;const t='Let’s answer a few questions first';let k=0;const ty=setInterval(()=>{const e=$('#ptype');if(!e){clearInterval(ty);return}e.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(ty);psay('Sure. Ask away.')}},38);pT.push(ty)},1600));pT.push(setTimeout(()=>{if(P.scr==='intro')pgo('prep')},4300))}if(scr==='week')requestAnimationFrame(()=>requestAnimationFrame(()=>yearPaint(+P.back||2)));if(scr==='apps'||scr==='offer')pdemo();if(scr==='focus')ptimer()}
 function pstory(){const st=$('#pstory'),cv=$('#pcv');if(!st||!cv)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const cx=cv.getContext('2d');cx.scale(dpr,dpr);
  const [,lo,hi]=stR(),k=P.st||'h69',mlo=mo(lo),mhi=k==='h12'?mo(lo):mo(hi),b=Math.min(+P.back||2,hi||2),mb=mo(b);
