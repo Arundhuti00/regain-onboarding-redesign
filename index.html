@@ -495,8 +495,8 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 .pset.done .pn{background:#8fdc62;box-shadow:none}
 .pset.done .pn::after{content:"";width:calc(var(--u)*9);height:calc(var(--u)*5);border:solid #13200c;border-width:0 0 calc(var(--u)*2) calc(var(--u)*2);transform:rotate(-45deg) translateY(calc(var(--u)*-1))}
 .pset.done .pal{background:none!important;color:#8fdc62!important;pointer-events:none;padding:0!important}
-.psys{position:absolute;inset:calc(var(--u)*-40) calc(var(--u)*-18) calc(var(--u)*-44);background:#f4f1ea;color:#1c1b17;z-index:7;padding:calc(var(--u)*58) calc(var(--u)*20) 0;animation:psysin .35s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
-.psys.out{animation:psysout .3s ease forwards}
+.psys{animation-duration:.22s!important;position:absolute;inset:calc(var(--u)*-40) calc(var(--u)*-18) calc(var(--u)*-44);background:#f4f1ea;color:#1c1b17;z-index:7;padding:calc(var(--u)*58) calc(var(--u)*20) 0;animation:psysin .35s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:calc(var(--u)*14)}
+.psys.out{animation:psysout .2s ease forwards!important}
 @keyframes psysin{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
 @keyframes psysout{to{transform:translateX(30%);opacity:0}}
 .psys .bk{font-size:calc(var(--u)*20);color:#3d3b35}
@@ -550,7 +550,10 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 .pstory .ptapn{position:absolute;bottom:calc(var(--u)*4);left:0;right:0;text-align:center;font-size:calc(var(--u)*10.5);color:#7b8078;z-index:2;transition:opacity .4s}
 .pweek.pyear{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*12) calc(var(--u)*10);margin:calc(var(--u)*22) calc(var(--u)*4) calc(var(--u)*14)}
 .pweek.pyear i{grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*2.5)}
-.pweek.pyear b.rd{background:rgba(255,90,78,.28)}
+.pweek.pyear b{background:rgba(255,255,255,.14);transform:scale(.55);animation:none;transition:background .35s ease,transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .45s ease}
+.pweek.pyear b.rd{background:rgba(255,90,78,.32);transform:scale(.75)}
+.pweek.pyear b.g{background:#8fdc62;transform:scale(1);animation:none}
+.pweek.pyear b.g.pop{box-shadow:0 0 calc(var(--u)*6) rgba(143,220,98,.9)}
 </style>
 </head>
 <body>
@@ -750,8 +753,12 @@ const PH2={
  src:{k:'One question',say:'',do:'Pick an answer, then Continue',why:'“How did you hear about Regain?” moves from the very first question to right after setup, where every path through the flow passes and nothing can be skipped. Regain still gets the data from everyone, after Meera has seen what she’s getting.',sel:'.pchip'},
  end:{k:'Done',say:()=>`See you at ${({m:'6',a:'2',e:'6',n:'8'})[P.slot||'e']}.`,why:'From first question to first focus without a single scare screen, and the offer showed exactly what she was buying.',sel:null}};
 /* screens */
-function weekDots(b){const [,lo,hi]=stR(),dh=Math.round((P.st==='h12'?mo(lo):mo(hi))*30),db=Math.round(mo(b)*30);
- return 'JFMAMJJASOND'.split('').map((m,mi)=>`<div><i>${Array.from({length:30},(_,j)=>{const d=mi*30+j;return `<b class="${d<db?'g':d<dh?'rd':''}" style="--d:${(.05+d*.004).toFixed(3)}s"></b>`}).join('')}</i><span>${m}</span></div>`).join('')}
+function weekDots(){return 'JFMAMJJASOND'.split('').map((m,mi)=>`<div><i>${Array.from({length:30},(_,j)=>`<b data-d="${mi*30+j}"></b>`).join('')}</i><span>${m}</span></div>`).join('')}
+function yearPaint(b){const box=$('#pwk');if(!box)return;const [,lo,hi]=stR(),dh=Math.round((P.st==='h12'?mo(lo):mo(hi))*30),db=Math.round(mo(b)*30);
+ const first=!box.dataset.db,old=+box.dataset.db||0;box.dataset.db=db;
+ box.querySelectorAll('b').forEach(el=>{const d=+el.dataset.d,c=d<db?'g':d<dh?'rd':'';if(c===el.className&&!first)return;
+  const dl=first?(c==='g'?.15+d*.014:c==='rd'?.35+d*.004:d*.0015):(c==='g'?Math.max(0,d-old)*.014:Math.max(0,old-1-d)*.014);
+  el.style.transitionDelay=dl.toFixed(3)+'s';el.className=c;if(c==='g'){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),dl*1000+420)}})}
 function weekTxt(b){const g=+P.goal,m=mo(b);const f=m<.75?'half a month':m<1.25?'a whole month':m<1.75?'1½ months':Math.round(m)+' months';
  return `That’s <b>${f} of study</b> back every year.`+(g?(b>=g?` Your whole ${g}-hour goal, straight from your phone.`:` <b>${b} of your ${g}</b> study hours, straight from your phone.`):'')}
 function head(pct,skip){return `<div class="ptop"><span></span>${skip?'<span class="pskip" id="pskip">Skip to my plan</span>':''}</div><div class="pbar"><i style="width:${pct}%"></i></div>`}
@@ -774,7 +781,7 @@ const SCR={
  goal:()=>head(58,1)+`<div class="prow">${RG}<div class="pbub">${EXQ[P.exam]||'Let’s set a goal.'} What’s your daily study goal?</div></div><div class="pchips">${['2','4','6','8'].map(h=>`<button class="pchip${P.goal===h?' on':''}" data-q="goal" data-v="${h}"><span>${h} hours</span><i></i></button>`).join('')}</div><div class="pgrow"></div><button class="pbtn" id="pcont" ${P.goal?'':'disabled'}>Continue</button>`,
  week:()=>{const b=+P.back||2;return head(68,1)+`<div class="prow">${RG}<div class="pbub">Here’s the part you control. How much phone time do you want back each day?</div></div>
   <div class="pseg">${[1,2,3,4].filter(h=>h<=stR()[2]).map(h=>`<button class="${b===h?'on':''}" data-b="${h}">${h} h<small>${h===2?'suggested':''}</small></button>`).join('')}</div>
-  <div class="pweek pyear" id="pwk">${weekDots(b)}</div>
+  <div class="pweek pyear" id="pwk">${weekDots()}</div>
   <p class="ptxt" id="pwt">${weekTxt(b)}</p><div class="pgrow"></div><button class="pbtn" id="pcont">Show me how</button>`},
  apps:()=>head(82,1)+`<div class="prow">${RG}<div class="pbub">You said <em>${distNames()}</em>. Here’s what I’ll block.</div></div>
   ${demo()}<div class="papps">${APPS.map(a=>`<button class="papp${P.on[a.k]?' on':''}" data-a="${a.k}">${ICON(a.k)}<span>${a.n}</span><i></i></button>`).join('')}
@@ -822,7 +829,7 @@ function buildProto(){pclear();pnew();
  pgo('prep',true)}
 function pgo(scr,first){pclear();P.scr=scr;if(scr==='apps')seedApps();const sc=$('#pscr');sc.className='pscr'+(scr==='focus'?' full':scr==='done'||scr==='end'?' dark':'');sc.innerHTML=SCR[scr]();sc.style.animation='none';void sc.offsetWidth;sc.style.animation='';
  pwire();const h=PH2[scr];if(!first)psay(typeof h.say==='function'?h.say():h.say);phelp(h);$('#pstep').textContent=h.k;pT.push(setTimeout(()=>pcoach(h.sel),first?600:450));
- if(scr==='num')pstory();if(scr==='apps'||scr==='offer')pdemo();if(scr==='focus')ptimer()}
+ if(scr==='num')pstory();if(scr==='week')requestAnimationFrame(()=>requestAnimationFrame(()=>yearPaint(+P.back||2)));if(scr==='apps'||scr==='offer')pdemo();if(scr==='focus')ptimer()}
 function pstory(){const st=$('#pstory'),cv=$('#pcv');if(!st||!cv)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const cx=cv.getContext('2d');cx.scale(dpr,dpr);
  const [,lo,hi]=stR(),k=P.st||'h69',mlo=mo(lo),mhi=k==='h12'?mo(lo):mo(hi),b=Math.min(+P.back||2,hi||2),mb=mo(b);
@@ -874,19 +881,19 @@ function pperm(){const sc=$('#pscr');const el=document.createElement('div');el.c
  el.querySelector('#pallow').addEventListener('click',()=>go(1));el.querySelector('#pdeny').addEventListener('click',()=>go(0))}
 function pauto(box,sel,dark){const t=box.querySelector(sel);if(!t)return;const r=t.getBoundingClientRect(),b=box.getBoundingClientRect();
  const d=document.createElement('i');d.className='ptap2';if(dark)d.style.background='rgba(0,0,0,.28)';d.style.left=(r.left-b.left+r.width/2)+'px';d.style.top=(r.top-b.top+r.height/2)+'px';box.appendChild(d);
- void d.offsetWidth;d.classList.add('go');pT.push(setTimeout(()=>t.click(),420))}
+ void d.offsetWidth;d.classList.add('go');pT.push(setTimeout(()=>t.click(),230))}
 function psetup(k){const sc=$('#pscr');pcoach(null);
  const finish=()=>{P.ok[k]=1;const n=Object.keys(P.ok).length;psay(n===3?'All three. Done.':'One down.');pgo('setup',true);psay(n===3?'All three. Done.':'Back on the list.');if(n===3)pT.push(setTimeout(()=>pcoach('#pcont'),450))};
  if(k==='bg'){const el=document.createElement('div');el.className='pperm pbgd';
   el.innerHTML=`<div class="pdlg2"><b>Let Regain always run in background?</b><p>Allowing Regain to always run in the background may reduce battery life. You can change this later in Settings.</p><div class="r"><button id="pbgn">Deny</button><button id="pbga">Allow</button></div></div>`;
-  sc.appendChild(el);phelp(PH2.bgd);psay(PH2.bgd.say);pT.push(setTimeout(()=>pauto(el,'#pbga',1),1100));
-  el.querySelector('#pbga').addEventListener('click',()=>{el.classList.add('out');setTimeout(finish,250)});
+  sc.appendChild(el);phelp(PH2.bgd);psay(PH2.bgd.say);pT.push(setTimeout(()=>pauto(el,'#pbga',1),500));
+  el.querySelector('#pbga').addEventListener('click',()=>{el.classList.add('out');setTimeout(finish,180)});
   el.querySelector('#pbgn').addEventListener('click',()=>{el.classList.add('out');setTimeout(()=>{el.remove();phelp(PH2.setup,true);psay('Hmm, the timer needs that one.');pcoach('.pset:not(.done) .pal')},250)});return}
  const t={usage:['Usage access','Permit usage access','Usage access lets an app see which other apps you use and how often. Regain uses it to spot when a blocked app opens.'],over:['Display over other apps','Allow display over other apps','This lets Regain show its block screen on top of other apps while a focus is running.']}[k];
  const el=document.createElement('div');el.className='psys';
  el.innerHTML=`<span class="bk">←</span><h3>${t[0]}</h3><div class="app"><img src="img/live/rega.png" alt=""><b>Regain</b></div><div class="tgrow"><span>${t[1]}</span><button class="tg" id="ptg" aria-label="${t[1]}"></button></div><p>${t[2]}</p><div class="back" id="pback">Taking you back to Regain…</div>`;
- sc.appendChild(el);phelp(PH2.sys);psay(PH2.sys.say);pT.push(setTimeout(()=>pauto(el,'#ptg',1),1200));
- el.querySelector('#ptg').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;b.classList.add('on');pcoach(null);el.querySelector('#pback').classList.add('on');setTimeout(()=>{el.classList.add('out');setTimeout(finish,280)},800)})}
+ sc.appendChild(el);phelp(PH2.sys);psay(PH2.sys.say);pT.push(setTimeout(()=>pauto(el,'#ptg',1),450));
+ el.querySelector('#ptg').addEventListener('click',e=>{const b=e.currentTarget;if(b.classList.contains('on'))return;b.classList.add('on');pcoach(null);el.querySelector('#pback').classList.add('on');setTimeout(()=>{el.classList.add('out');setTimeout(finish,200)},380)})}
 function phomeOpen(){const sc=$('#pscr');const el=document.createElement('div');el.className='phome';el.id='phomes';
  el.innerHTML=`<img src="img/live/home-base.jpg" alt=""><b class="phtime" id="phtime"></b><button class="phapp ig" data-try="ig">${ICON('ig')}<span>Instagram</span></button><button class="phapp yt" data-try="yt"></button><button class="phback" id="phback" aria-label="Back to Regain"></button>`;
  sc.appendChild(el);psay('Just a quick look at Instagram…');phelp(PH2.home);pT.push(setTimeout(()=>pcoach('.phapp.ig'),350));
@@ -911,7 +918,7 @@ function pwire(){const sc=$('#pscr'),q=x=>sc.querySelector(x),on=(x,f)=>{const e
  on('#pask',()=>{const sh=document.createElement('div');sh.className='psheet';sh.innerHTML=`<i class="grab"></i><b>Ask a parent to pay</b><p class="ptxt l">We’ll send them the plan, the price and what it blocks.</p><button class="pbtn wa" id="pwa">Share on WhatsApp</button><button class="plink c" id="pcl">Cancel</button>`;sc.appendChild(sh);requestAnimationFrame(()=>sh.classList.add('on'));pcoach('#pwa');
   sh.querySelector('#pwa').addEventListener('click',()=>{P.end='ask';pgo('paid')});sh.querySelector('#pcl').addEventListener('click',()=>{sh.classList.remove('on');setTimeout(()=>sh.remove(),300);pcoach('#pbuy')})});
  on('#pgo',()=>pgo('setup'));
- sc.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{P.back=b.dataset.b;sc.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===b));q('#pwk').innerHTML=weekDots(+P.back);q('#pwt').innerHTML=weekTxt(+P.back);psay(P.back==='2'?'Two. That I can do.':hrs(+P.back)[0].toUpperCase()+hrs(+P.back).slice(1)+'? Hmm.');pcoach('#pcont')}));
+ sc.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{P.back=b.dataset.b;sc.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===b));yearPaint(+P.back);q('#pwt').innerHTML=weekTxt(+P.back);psay(P.back==='2'?'Two. That I can do.':hrs(+P.back)[0].toUpperCase()+hrs(+P.back).slice(1)+'? Hmm.');pcoach('#pcont')}));
  sc.querySelectorAll('[data-allow]').forEach(b=>b.addEventListener('click',()=>psetup(b.dataset.allow)));
  on('#pgoog',()=>{const g=q('#pgoog');g.classList.add('ok');g.querySelector('span').textContent='Saved';g.querySelector('.g').style.display='none';pcoach(null);pT.push(setTimeout(()=>pgo('end'),700))});on('#pnot',()=>pgo('end'));
  sc.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>ptry(b.dataset.try)));
