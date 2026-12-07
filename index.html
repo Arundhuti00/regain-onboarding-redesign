@@ -671,10 +671,10 @@ const S=[
     <span class="fc2 good" style="animation-delay:1s"><b>3</b>Her apps, blocked in front of her</span><span class="ar">→</span>
     <span class="fc2 good" style="animation-delay:1.1s">Offer with her apps, no timer</span><span class="ar">→</span>
     <span class="fc2 good" style="animation-delay:1.2s">Blocking set up in one checklist</span><span class="ar">→</span>
+    <span class="fc2" style="animation-delay:1.25s">“How did you hear?”</span><span class="ar">→</span>
     <span class="fc2 good" style="animation-delay:1.3s">First focus, at a length she picks</span><span class="ar">→</span>
     <span class="fc2" style="animation-delay:1.4s">Study time</span><span class="ar">→</span>
-    <span class="fc2" style="animation-delay:1.5s">Sign in</span><span class="ar">→</span>
-    <span class="fc2" style="animation-delay:1.6s">“How did you hear?”, last</span></div></div>
+    <span class="fc2" style="animation-delay:1.5s">Sign in</span></div></div>
   </div>
   <p class="lede">Three rules: use her own numbers, end every hard truth with something she can do, and show the product where she pays.</p>`},
  {t:'proto'},
@@ -685,7 +685,7 @@ const S=[
    <div class="g2" style="animation-delay:0.19s"><p class="was"><span class="id">Was</span>12 warnings and a heartbeat haptic</p><p class="now"><span class="ok">Now</span>One animated screen in the same dot style, with her numbers, skippable</p></div>
    <div class="g2" style="animation-delay:0.26s"><p class="was"><span class="id">Was</span>An offer with a timer and a sad-Rega exit</p><p class="now"><span class="ok">Now</span>Her own apps getting blocked, no timer, a free “Maybe later”</p></div>
    <div class="g2" style="animation-delay:0.33s"><p class="was"><span class="id">Was</span>First focus 42 taps in</p><p class="now"><span class="ok">Now</span>Setup in one checklist, then a first focus at a length she picks</p></div>
-   <div class="g2" style="animation-delay:0.40s"><p class="was"><span class="id">Was</span>Notifications and “How did you hear?” first</p><p class="now"><span class="ok">Now</span>Asked last, each with a reason</p></div>
+   <div class="g2" style="animation-delay:0.40s"><p class="was"><span class="id">Was</span>Notifications and “How did you hear?” first</p><p class="now"><span class="ok">Now</span>Asked after the offer and setup, each with a reason</p></div>
   </div>
   <p class="lede">Next: a 5-student test with Class 12 students, then an A/B test against today’s flow on trial starts and Day-0 cancellations.</p>`},
  {t:'tx',html:`<div class="avatar" style="width:90px;height:90px">${AV}</div><h2>Meera keeps <em>her evening.</em></h2>
@@ -725,7 +725,7 @@ const onApps=()=>APPS.filter(a=>P.on[a.k]);
 const appList=()=>{const n=onApps().map(a=>a.n);return n.length<2?(n[0]||'your apps'):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
 /* help + Meera per screen */
 const PH2={
- prep:{k:'Questions · 1 of 5',say:'',do:'Pick Yes',why:'The flow now opens with her, not with Regain’s marketing. “How did you hear about Regain?” moved to the very end.',sel:'.pchip'},
+ prep:{k:'Questions · 1 of 5',say:'',do:'Pick Yes',why:'The flow now opens with her, not with Regain’s marketing. “How did you hear about Regain?” moved to after the offer and setup.',sel:'.pchip'},
  exam:{k:'Questions · 2 of 5',say:'',do:'Pick her exam',why:'Asked only after a Yes, exactly as in the original app.',sel:'.pchip'},
  freq:{k:'Questions · 3 of 5',say:'',do:'Pick one answer',why:'“Pick one” sits right under the question, and the round markers match it. She never has to guess whether a second tap adds or replaces.',sel:'.pchip'},
  dist:{k:'Questions · 4 of 5',say:'',do:'Pick everything that distracts her, then Continue',try:'Meera picks Shorts and reels, and Notifications.',why:'The old question asked for her “biggest” distraction and quietly accepted several. Here it says “Pick all that apply”, with square checkboxes. These answers decide which apps get blocked later.',sel:'.pchip'},
@@ -744,10 +744,10 @@ const PH2={
  home:{k:'First focus',say:'Just a quick look at Instagram…',do:'Tap Instagram on her home screen',try:'YouTube is blocked too.',why:'Regain’s timer follows her out of the app, so she can see the focus is still running before she even opens anything.',sel:'.phapp.ig'},
  block:{k:'First focus',say:'Blocked. Okay, okay. Back to studying.',do:'Tap “Stay in Focus”',why:'The block screen is calm and tells her how long is left. Firm, not shaming.',sel:'#pstay'},
  done:{k:'First focus',say:'That actually felt good.',do:'Tap “Plan my study time”',why:'A small win, with her own numbers: apps blocked and tries stopped. Then the next useful step, not another sales screen.',sel:'#pcont'},
- slot:{k:'Wrap-up · 1 of 3',say:'',do:'Pick when she studies, then Continue',try:'Keep “Remind me” on to see the notification ask.',why:'The schedule turns one focus into a habit. Notification access, which the old flow asked for on the very first tap, is asked here, where it has an obvious reason: a reminder before her study time.',sel:'.pslot'},
- perm:{k:'Wrap-up · 1 of 3',say:'Sure, remind me.',do:'Tap Allow',why:'The same Android permission the old flow asked for first, now asked when she has just chosen a reminder. Same dialog, clear reason.',sel:'#pallow'},
- acct:{k:'Wrap-up · 2 of 3',say:'Yes, save it.',do:'Tap “Continue with Google”',why:'Sign-in moves out of the permission screens to after her first focus, when there is something to save: her plan, her schedule, her first session. If she paid, there is no “Not now”, because Pro belongs to the account.',sel:'#pgoog'},
- src:{k:'Wrap-up · 3 of 3',say:'',do:'Answer, or tap Skip',why:'“How did you hear about Regain?” moves from the very first question to the very last screen, with a Skip. Regain still gets the data, after Meera got value.',sel:'.pchip'},
+ slot:{k:'Wrap-up · 1 of 2',say:'',do:'Pick when she studies, then Continue',try:'Keep “Remind me” on to see the notification ask.',why:'The schedule turns one focus into a habit. Notification access, which the old flow asked for on the very first tap, is asked here, where it has an obvious reason: a reminder before her study time.',sel:'.pslot'},
+ perm:{k:'Wrap-up · 1 of 2',say:'Sure, remind me.',do:'Tap Allow',why:'The same Android permission the old flow asked for first, now asked when she has just chosen a reminder. Same dialog, clear reason.',sel:'#pallow'},
+ acct:{k:'Wrap-up · 2 of 2',say:'Yes, save it.',do:'Tap “Continue with Google”',why:'Sign-in moves out of the permission screens to after her first focus, when there is something to save: her plan, her schedule, her first session. If she paid, there is no “Not now”, because Pro belongs to the account.',sel:'#pgoog'},
+ src:{k:'One question',say:'',do:'Pick an answer, then Continue',why:'“How did you hear about Regain?” moves from the very first question to right after setup, where every path through the flow passes and nothing can be skipped. Regain still gets the data from everyone, after Meera has seen what she’s getting.',sel:'.pchip'},
  end:{k:'Done',say:()=>`See you at ${({m:'6',a:'2',e:'6',n:'8'})[P.slot||'e']}.`,why:'From first question to first focus without a single scare screen, and the offer showed exactly what she was buying.',sel:null}};
 /* screens */
 function weekDots(b){const [,lo,hi]=stR(),dh=Math.round((P.st==='h12'?mo(lo):mo(hi))*30),db=Math.round(mo(b)*30);
@@ -809,8 +809,8 @@ const SCR={
  slot:()=>`<div class="prow">${RG}<div class="pbub">When do you usually study?</div></div><div class="pchips">${[['m','Morning','6 AM – 8 AM'],['a','Afternoon','2 PM – 4 PM'],['e','Evening','6 PM – 8 PM'],['n','Night','8 PM – 10 PM']].map(([k,n,t])=>`<button class="pchip pslot${P.slot===k?' on':''}" data-s="${k}"><span>${n}<small>${t}</small></span><i></i></button>`).join('')}</div>
   <button class="papp prem${P.remind?' on':''}" id="prem"><b class="nb2">!</b><span>Remind me 10 minutes before</span><i></i></button><p class="pfine">You can edit the time later.</p><div class="pgrow"></div><button class="pbtn" id="pcont" ${P.slot?'':'disabled'}>Continue</button>`,
  acct:()=>{const paid=P.end==='buy';return `<div class="pacct">${RG}<b>Save your plan</b><p class="ptxt">${paid?'Your Pro plan, ':'Your '}study time and first focus stay with you, even on a new phone.</p></div><button class="pbtn goog" id="pgoog"><i class="g"></i><span>Continue with Google</span></button>${paid?'':'<button class="plink c" id="pnot">Not now</button>'}`},
- src:()=>`<div class="prow">${RG}<div class="pbub">One last thing. How did you hear about Regain?</div></div><div class="pchips scroll">${['YouTube','Reddit','Play Store','Instagram / Facebook','Google / Chrome ads','ChatGPT','WhatsApp','Friends / Family','Other'].map(n=>`<button class="pchip${P.src===n?' on':''}" data-r="${n}"><span>${n}</span><i></i></button>`).join('')}</div>
-  <button class="pbtn" id="pcont" ${P.src?'':'disabled'}>Finish</button><button class="plink c" id="pskip2">Skip</button>`,
+ src:()=>`<div class="prow">${RG}<div class="pbub">One quick question before your first focus. How did you hear about Regain?</div></div><div class="pchips scroll">${['YouTube','Reddit','Play Store','Instagram / Facebook','Google / Chrome ads','ChatGPT','WhatsApp','Friends / Family','Other'].map(n=>`<button class="pchip${P.src===n?' on':''}" data-r="${n}"><span>${n}</span><i></i></button>`).join('')}</div>
+  <button class="pbtn" id="pcont" ${P.src?'':'disabled'}>Continue</button>`,
  end:()=>{const s={m:['Morning','6 AM'],a:['Afternoon','2 PM'],e:['Evening','6 PM'],n:['Night','8 PM']}[P.slot||'e'];
   return `<div class="paur calm"><i></i><i></i><i></i></div><div class="pwin">${RG.replace('alt=""','alt="" class="big"')}<b>${s[0]} study is set.</b><p class="ptxt">At ${s[1]}, Regain will lock <b>${appList()}</b>${P.notif?' and silence notifications':''}.${P.remind?' You’ll get a reminder at '+(s[1]==='6 AM'?'5:50 AM':s[1]==='2 PM'?'1:50 PM':s[1]==='6 PM'?'5:50 PM':'7:50 PM')+'.':''}</p></div><button class="pbtn" id="phome">Go to home</button>`}};
 const BLOCKSCR=k=>{const a=APPS.find(x=>x.k===k);const m=Math.floor(P.left/60),sx=String(Math.floor(P.left%60)).padStart(2,'0');
@@ -896,7 +896,7 @@ function ptry(k){P.tries++;const sc=$('#pscr');const ov=document.createElement('
  const h=PH2.block;psay(P.tries>1?'Tried again. Still blocked. Fine.':h.say);phelp(h);pT.push(setTimeout(()=>pcoach('#pstay'),350));
  el.querySelector('#pstay').addEventListener('click',()=>{el.classList.add('out');const hm=$('#phomes');setTimeout(()=>{el.remove();if(hm)hm.remove()},300);phelp(PH2.focus,true);psay('Okay. Back to it.');setTimeout(()=>pcoach(P.tries>=1?null:'#pgohome'),350)})}
 function pwire(){const sc=$('#pscr'),q=x=>sc.querySelector(x),on=(x,f)=>{const e=q(x);if(e)e.addEventListener('click',f)};
- const nxt={prep:'exam',exam:'freq',freq:'dist',dist:'time',time:'num',num:'goal',goal:'week',week:'apps',apps:'offer',setup:'len',done:'slot',slot:'acct',src:'end'};
+ const nxt={prep:'exam',exam:'freq',freq:'dist',dist:'time',time:'num',num:'goal',goal:'week',week:'apps',apps:'offer',setup:'src',done:'slot',slot:'acct',src:'len'};
  on('#pcont',()=>{if(q('#pcont').disabled)return;if(P.scr==='apps'&&!onApps().length){psay('I should block at least one app.');return}if(P.scr==='slot'&&P.remind){pperm();return}if(P.scr==='len'){P.total=+P.len*60;P.left=P.total;P.tries=0;P.paused=false;P.speed=1;pgo('focus');return}pgo(P.scr==='prep'&&P.prep==='no'?'freq':nxt[P.scr])});
  sc.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{P[b.dataset.q]=b.dataset.v;const an=(ANS[b.dataset.q]||{})[b.dataset.v];if(an)psay(an);sc.querySelectorAll(`[data-q=${b.dataset.q}]`).forEach(x=>x.classList.toggle('on',x===b));q('#pcont').disabled=false;pcoach('#pcont')}));
  sc.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.m;P.dist[k]=!P.dist[k];psay(Object.values(P.dist).some(Boolean)?cap(distNames())+'.':'Hmm.');b.classList.toggle('on',!!P.dist[k]);q('#pcont').disabled=!Object.values(P.dist).some(Boolean);if(P.dist.reels&&P.dist.notif)pcoach('#pcont')}));
@@ -913,15 +913,15 @@ function pwire(){const sc=$('#pscr'),q=x=>sc.querySelector(x),on=(x,f)=>{const e
  on('#pgo',()=>pgo('setup'));
  sc.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{P.back=b.dataset.b;sc.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===b));q('#pwk').innerHTML=weekDots(+P.back);q('#pwt').innerHTML=weekTxt(+P.back);psay(P.back==='2'?'Two. That I can do.':hrs(+P.back)[0].toUpperCase()+hrs(+P.back).slice(1)+'? Hmm.');pcoach('#pcont')}));
  sc.querySelectorAll('[data-allow]').forEach(b=>b.addEventListener('click',()=>psetup(b.dataset.allow)));
- on('#pgoog',()=>{const g=q('#pgoog');g.classList.add('ok');g.querySelector('span').textContent='Saved';g.querySelector('.g').style.display='none';pcoach(null);pT.push(setTimeout(()=>pgo('src'),700))});on('#pnot',()=>pgo('src'));
+ on('#pgoog',()=>{const g=q('#pgoog');g.classList.add('ok');g.querySelector('span').textContent='Saved';g.querySelector('.g').style.display='none';pcoach(null);pT.push(setTimeout(()=>pgo('end'),700))});on('#pnot',()=>pgo('end'));
  sc.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>ptry(b.dataset.try)));
  on('#pgohome',()=>phomeOpen());
  on('#ppause',()=>{P.paused=!P.paused;q('#ppause span').textContent=P.paused?'Resume':'Pause';psay(P.paused?'Quick pause.':'Back to it.')});
  sc.querySelectorAll('.pslot').forEach(b=>b.addEventListener('click',()=>{P.slot=b.dataset.s;psay(ANS.slot[P.slot]+(P.remind?' And yes, remind me.':''));sc.querySelectorAll('.pslot').forEach(x=>x.classList.toggle('on',x===b));q('#pcont').disabled=false;pcoach('#pcont')}));
  sc.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{P.src=b.dataset.r;psay(ANS.src[P.src]);sc.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));q('#pcont').disabled=false;pcoach('#pcont')}));
- on('#pskip2',()=>{P.src=null;pgo('end')});on('#phome',()=>{psay('Done for today.');pcoach(null)})}
+on('#phome',()=>{psay('Done for today.');pcoach(null)})}
 const PFILL={prep:()=>{$('#pscr [data-v=yes]').click();pT.push(setTimeout(()=>pgo('exam'),450))},exam:()=>{$('#pscr [data-v=c12]').click();pT.push(setTimeout(()=>pgo('freq'),450))},freq:()=>{$('#pscr [data-v=mot]').click();pT.push(setTimeout(()=>pgo('dist'),450))},dist:()=>{['reels','notif'].forEach(k=>{if(!P.dist[k])$(`#pscr [data-m=${k}]`).click()});pT.push(setTimeout(()=>pgo('time'),600))},time:()=>{$('#pscr [data-v=h69]').click();pT.push(setTimeout(()=>pgo('num'),450))},perm:()=>$('#pallow').click(),num:()=>pgo('goal'),goal:()=>{$('#pscr [data-v="6"]').click();pT.push(setTimeout(()=>pgo('week'),450))},week:()=>pgo('apps'),apps:()=>{if(!P.on.sc){$('#pscr [data-a=sc]').click()}pT.push(setTimeout(()=>pgo('offer'),900))},offer:()=>{P.end='buy';pgo('paid')},paid:()=>$('#pgo').click(),setup:()=>{const b=$('#pscr .pset:not(.done) .pal');if(b)b.click();else pgo('len')},sys:()=>$('#ptg').click(),bgd:()=>$('#pbga').click(),len:()=>{$('#pscr [data-v="2"]').click();pT.push(setTimeout(()=>$('#pcont').click(),450))},acct:()=>$('#pgoog').click(),
- focus:()=>{if(P.tries===0){if(!$('#phomes'))phomeOpen();else ptry('ig');return}P.speed=30;psay('Fast-forward.')},home:()=>ptry('ig'),block:()=>$('#pstay').click(),done:()=>pgo('slot'),slot:()=>{$('#pscr [data-s=e]').click();pT.push(setTimeout(()=>{P.remind?pperm():pgo('acct')},600))},src:()=>{$('#pscr [data-r="Other"]').click();pT.push(setTimeout(()=>pgo('end'),600))}};
+ focus:()=>{if(P.tries===0){if(!$('#phomes'))phomeOpen();else ptry('ig');return}P.speed=30;psay('Fast-forward.')},home:()=>ptry('ig'),block:()=>$('#pstay').click(),done:()=>pgo('slot'),slot:()=>{$('#pscr [data-s=e]').click();pT.push(setTimeout(()=>{P.remind?pperm():pgo('acct')},600))},src:()=>{$('#pscr [data-r="Other"]').click();pT.push(setTimeout(()=>pgo('len'),600))}};
 function psay(t){const cl=$('#cl');if(!cl||!t)return;const ex=[...cl.querySelectorAll('.say')];ex.forEach(x=>x.classList.add('old'));if(ex.length>=3)ex[0].remove();
  const e=document.createElement('div');e.className='say enter';e.textContent=t;cl.appendChild(e)}
 function phelp(h,quiet){const key=Object.keys(PH2).find(k=>PH2[k]===h);const f=PFILL[key];
