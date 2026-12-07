@@ -548,6 +548,9 @@ h1 em,h2 em{font-style:normal;color:var(--dim)}
 .pstory .pctr b{display:block;font-size:calc(var(--u)*44);font-weight:600;letter-spacing:-.03em;color:#ff6a5c;line-height:1}
 .pstory .pctr small{font-size:calc(var(--u)*11.5);color:#a9aea4}
 .pstory .ptapn{position:absolute;bottom:calc(var(--u)*4);left:0;right:0;text-align:center;font-size:calc(var(--u)*10.5);color:#7b8078;z-index:2;transition:opacity .4s}
+.pweek.pyear{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*12) calc(var(--u)*10);margin:calc(var(--u)*22) calc(var(--u)*4) calc(var(--u)*14)}
+.pweek.pyear i{grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*2.5)}
+.pweek.pyear b.rd{background:rgba(255,90,78,.28)}
 </style>
 </head>
 <body>
@@ -729,7 +732,7 @@ const PH2={
  time:{k:'Questions · 5 of 5',say:'',do:'Pick her screen time',why:'The last of the opening questions. One progress bar runs from here to the offer, so there are no surprises about how long is left. The old “What problems are you facing?” question is cut: none of its answers was used later.',sel:'.pchip'},
  num:{k:'Reality check',say:'That’s exactly what I said.',do:'Watch, or tap the animation to move ahead',try:'Continue works at any point, and “Skip to my plan” jumps to the offer.',why:'The original’s strongest idea, a year of red dots that turns green, told once with her own numbers: her day, her year, then what she can win back. Three beats play by themselves in about 12 seconds on one screen, where today it takes 18 messages over 12 taps. The fear lines (“less than 1%”, “crushing your dreams”) are left out.',sel:'#pcont'},
  goal:{k:'Her goal · 1 of 2',say:'',do:'Pick her study goal',why:'Kept from the original (“What’s your study goal?”), with her exam in the question. Now the answer is used: the next screen measures what she takes back against it.',sel:'.pchip'},
- week:{k:'Her goal · 2 of 2',say:()=>`${cap(hrs(+P.back||2))} back. That I can do.`,do:'Keep 2 hours, then tap “Show me how”',try:'Change the hours. The week fills in as she picks.',why:'Twelve warnings become one choice she makes: how much phone time to take back. It sets the daily target everything after uses, down to “Tomorrow, two hours of this.”',sel:'#pcont'},
+ week:{k:'Her goal · 2 of 2',say:()=>`${cap(hrs(+P.back||2))} back. That I can do.`,do:'Keep 2 hours, then tap “Show me how”',try:'Change the hours. The year fills in as she picks.',why:'Twelve warnings become one choice she makes: how much phone time to take back. It sets the daily target everything after uses, down to “Tomorrow, two hours of this.”',sel:'#pcont'},
  apps:{k:'Her apps',say:()=>`${appList()}, yes. Let me add Snapchat.`,do:'Turn Snapchat on, watch each app get blocked, then Continue',try:'Toggle any app. The preview blocks exactly what’s on.',why:'Her answers (reels, Shorts) pre-select the apps, and she stays in control of the list. The preview shows the mechanism on her own apps before any price appears.',sel:'[data-a=sc]'},
  offer:{k:'The offer',say:'No timer. And I can see what I’m paying for.',do:'Pick a plan and tap Continue',try:'Or try “Ask Parent to Pay” or “Maybe later”.',why:'The offer still lands at peak motivation, now with her blocked apps on it. No countdown, a compact price row instead of a half-screen sheet, and closing it carries no guilt.',sel:'#pbuy'},
  paid:{k:'The offer',say:'Okay. Let’s actually try it.',do:'Tap “Set up blocking”',why:'Every path out of the offer (pay, ask a parent, or later) leads to the same place: setting up blocking, then a real first focus.',sel:'#pgo'},
@@ -747,9 +750,10 @@ const PH2={
  src:{k:'Wrap-up · 3 of 3',say:'',do:'Answer, or tap Skip',why:'“How did you hear about Regain?” moves from the very first question to the very last screen, with a Skip. Regain still gets the data, after Meera got value.',sel:'.pchip'},
  end:{k:'Done',say:()=>`See you at ${({m:'6',a:'2',e:'6',n:'8'})[P.slot||'e']}.`,why:'From first question to first focus without a single scare screen, and the offer showed exactly what she was buying.',sel:null}};
 /* screens */
-function weekDots(b){return ['M','T','W','T','F','S','S'].map((d,k)=>`<div><i>${Array.from({length:24},(_,j)=>{const row=Math.floor(j/3);const lit=row>=8-b*2;return `<b class="${lit?'g':''}" style="--d:${(.05+k*.06+(7-row)*.04).toFixed(2)}s"></b>`}).join('')}</i><span>${d}</span></div>`).join('')}
-function weekTxt(b){const g=+P.goal;const w=`That’s <b>${b*7} hours a week</b>, about <b>${hrs(b).replace(/hours?/,'')}extra study day${b>1?'s':''}</b>.`;
- return w+(g?(b>=g?` Your whole ${g}-hour goal, straight from your phone.`:` <b>${b} of your ${g}</b> study hours, straight from your phone.`):'')}
+function weekDots(b){const [,lo,hi]=stR(),dh=Math.round((P.st==='h12'?mo(lo):mo(hi))*30),db=Math.round(mo(b)*30);
+ return 'JFMAMJJASOND'.split('').map((m,mi)=>`<div><i>${Array.from({length:30},(_,j)=>{const d=mi*30+j;return `<b class="${d<db?'g':d<dh?'rd':''}" style="--d:${(.05+d*.004).toFixed(3)}s"></b>`}).join('')}</i><span>${m}</span></div>`).join('')}
+function weekTxt(b){const g=+P.goal,m=mo(b);const f=m<.75?'half a month':m<1.25?'a whole month':m<1.75?'1½ months':Math.round(m)+' months';
+ return `That’s <b>${f} of study</b> back every year.`+(g?(b>=g?` Your whole ${g}-hour goal, straight from your phone.`:` <b>${b} of your ${g}</b> study hours, straight from your phone.`):'')}
 function head(pct,skip){return `<div class="ptop"><span></span>${skip?'<span class="pskip" id="pskip">Skip to my plan</span>':''}</div><div class="pbar"><i style="width:${pct}%"></i></div>`}
 function demo(sm){return `<div class="pdemo${sm?' sm':' mid'}" id="pdemo"><div class="home">${APPS.map(a=>`<span data-h="${a.k}" class="${P.on[a.k]?'':'off'}">${ICON(a.k)}</span>`).join('')}<span class="blank"></span><span class="blank"></span></div><i class="ptap2" id="ptap"></i><div class="blk2" id="pblk"><span class="bi" id="pbi"></span><b id="pbn"></b>${sm?'':'<span class="stay">Stay in Focus</span>'}</div></div>`}
 const SCR={
@@ -765,12 +769,12 @@ const SCR={
   const back=mb>=.9&&mb<1.25?'a whole month':`${f(mb)} month${mb>1.25?'s':''}`;
   return head(52,1)+`<div class="pstory" id="pstory"><i class="pglow r"></i><i class="pglow g"></i>
   <div class="psts"><p class="on">You said <em>${rng}</em> a day on your phone.</p><p>Over a year, that’s <em>${yr}</em> gone.</p><p>Take back just <em class="g">${hrs(b)}</em> a day, and <em class="g">${back}</em> of it is yours again.</p></div>
-  <canvas id="pcv"></canvas><div class="pctr" id="pctr"><b id="pcn">${k==='h3'?'<3':k==='h12'?'12+':lo+'–'+hi}<small style="font-size:.4em;color:#ff6a5c">h</small></b><small>of your 24</small></div><div class="ptapn" id="ptapn">Tap to skip ahead</div></div>
+  <canvas id="pcv"></canvas><div class="pctr" id="pctr"><b id="pcn">${k==='h3'?'<3':k==='h12'?'12+':lo+'–'+hi}<small style="font-size:.4em;color:#ff6a5c">h</small></b><small>of your 24</small></div></div>
   <button class="pbtn" id="pcont">Continue</button>`},
  goal:()=>head(58,1)+`<div class="prow">${RG}<div class="pbub">${EXQ[P.exam]||'Let’s set a goal.'} What’s your daily study goal?</div></div><div class="pchips">${['2','4','6','8'].map(h=>`<button class="pchip${P.goal===h?' on':''}" data-q="goal" data-v="${h}"><span>${h} hours</span><i></i></button>`).join('')}</div><div class="pgrow"></div><button class="pbtn" id="pcont" ${P.goal?'':'disabled'}>Continue</button>`,
  week:()=>{const b=+P.back||2;return head(68,1)+`<div class="prow">${RG}<div class="pbub">Here’s the part you control. How much phone time do you want back each day?</div></div>
   <div class="pseg">${[1,2,3,4].filter(h=>h<=stR()[2]).map(h=>`<button class="${b===h?'on':''}" data-b="${h}">${h} h<small>${h===2?'suggested':''}</small></button>`).join('')}</div>
-  <div class="pweek" id="pwk">${weekDots(b)}</div>
+  <div class="pweek pyear" id="pwk">${weekDots(b)}</div>
   <p class="ptxt" id="pwt">${weekTxt(b)}</p><div class="pgrow"></div><button class="pbtn" id="pcont">Show me how</button>`},
  apps:()=>head(82,1)+`<div class="prow">${RG}<div class="pbub">You said <em>${distNames()}</em>. Here’s what I’ll block.</div></div>
   ${demo()}<div class="papps">${APPS.map(a=>`<button class="papp${P.on[a.k]?' on':''}" data-a="${a.k}">${ICON(a.k)}<span>${a.n}</span><i></i></button>`).join('')}
@@ -840,7 +844,7 @@ function pstory(){const st=$('#pstory'),cv=$('#pcv');if(!st||!cv)return;
  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
  const D=[3400,4200,4200];let ph=-1,pS=0;const segs=st.querySelectorAll('.psegs b'),txt=st.querySelectorAll('.psts p');
  const go=n=>{if(n>2)return;ph=n;pS=performance.now();lay(n);txt.forEach((t,i)=>t.classList.toggle('on',i===n));
-  ctr.style.opacity=n===0?1:0;st.classList.toggle('gain',n===2);if(n===2){$('#ptapn').style.opacity=0;psay(`${cap(hrs(b))}… that’s actually doable.`)}if(n===1)psay(k==='h12'?'Half my year. Wow.':'Months. Not hours. Months.')};
+  ctr.style.opacity=n===0?1:0;st.classList.toggle('gain',n===2);if(n===2){psay(`${cap(hrs(b))}… that’s actually doable.`)}if(n===1)psay(k==='h12'?'Half my year. Wow.':'Months. Not hours. Months.')};
  st.addEventListener('click',()=>{if(ph<2)go(ph+1)});
  const loop=now=>{if(P.scr!=='num')return;cx.clearRect(0,0,W,H);
   ps.forEach(p=>{const t=Math.max(0,Math.min(1,(now-p.t0)/p.dur));const e=(ph===1&&p.d>=24)?fall(t):ease(t);
